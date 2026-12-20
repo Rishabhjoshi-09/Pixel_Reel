@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PixelReel • Code animation studio</title>
+<style>
+:root{--paper:#EAE6DE;--blue:#226192;--coral:#EF8557;--line:rgba(34,97,146,.42)}
+
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--blue);font:15px system-ui}main{max-width:1040px;margin:auto;padding:24px;display:grid;grid-template-columns:1fr 44%;gap:6%;align-items:center;min-height:100vh}h1{font-size:clamp(38px,5vw,64px);letter-spacing:-.065em;margin:8px 0}h1 span,b{color:var(--blue)}p,small{color:var(--blue);line-height:1.6}small{font:12px monospace;letter-spacing:1.6px}fieldset{border:0;padding:0;margin:22px 0;min-width:0}label{display:block;color:var(--blue);font-size:13px}button,select,input,a{border:1px solid var(--line);background:var(--paper);color:var(--blue);border-radius:9px;padding:12px;min-width:0;font:inherit}input,select{width:100%;margin-top:7px}button,a,select{cursor:pointer}button:hover,a:hover{border-color:var(--blue)}button:disabled{opacity:.55;cursor:default}input[type=checkbox]{width:auto;accent-color:var(--blue)}.row{display:flex;align-items:center;gap:12px;margin-top:14px}.row>*{flex:1}#list{max-height:165px;overflow:auto}.item{display:flex;align-items:center;gap:6px;margin-top:8px}.item img{width:42px;height:42px;object-fit:contain;border-radius:6px}.item span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.item button{padding:6px 10px}.primary,a{background:var(--blue);color:var(--paper);font-weight:650;text-align:center;text-decoration:none}canvas{width:100%;display:block;border-radius:14px;border:1px solid var(--blue)}aside{max-width:min(100%,43vh);width:100%;justify-self:center}aside div{display:flex;justify-content:space-between;margin-bottom:10px}input[type=range]{accent-color:var(--blue);padding:0}#status{font-size:13px;min-height:22px}#sound{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#save{display:block}#save[hidden]{display:none}@media(max-width:720px){main{display:flex;flex-direction:column;align-items:stretch;gap:28px}aside{align-self:center}}
+input[type=file]{cursor:pointer;padding:8px;background:var(--paper);border:1px dashed var(--blue)}input::file-selector-button{cursor:pointer;background:var(--blue);color:var(--paper);border:none;padding:11px;border-radius:6px;margin-right:12px;font-weight:650}#sound{font-size:13px;color:var(--blue)}#list:empty{display:none}section{min-width:0}
+h1{font-family:Georgia,serif;font-weight:normal;line-height:1.1}
+h1 span{font-style:italic}h1:after{content:".";color:var(--coral)}
+small b{background:var(--blue);color:var(--paper);padding:5px 7px;border-radius:5px}
+label{font-weight:600}select,input{font-weight:400}
+#settings{border-top:2px solid var(--coral);padding-top:14px}
+button:hover,input:hover,select:hover,input[type=file]:hover{border-color:var(--coral)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+input[type=range]{accent-color:var(--coral)}
+.item img{background:rgba(34,97,146,.08);border:1px solid var(--line)}
+.primary:before{content:"";display:inline-block;width:9px;height:9px;margin-right:9px;border-radius:50%;background:var(--coral)}
+canvas{box-shadow:0 12px 36px rgba(34,97,146,.14)}
+</style>
+<noscript>Enable JavaScript and open the downloaded file in Chrome or Edge.</noscript><main><section>
+<small><b>&lt;/&gt;</b> &nbsp; LOCAL VIDEO STUDIO</small>
+<h1>Pixel<span>Reel</span></h1>
+<p>Watch your photos form from lines of code.</p>
+<fieldset id="settings">
+<label>Photos • JPG, PNG, WebP<input id="files" type="file" multiple accept="image/*,.jpg,.jpeg,.png,.webp"></label>
+<div id="list"></div>
+<label style="margin-top:16px">Soundtrack • MP3, WAV, M4A or MP4<input id="track" type="file" accept="audio/*,video/*,.mp3,.wav,.m4a,.aac,.mp4,.webm,.ogg"></label>
+<div class="row"><span id="sound">No soundtrack selected</span><button id="clear" hidden>Remove sound</button></div>
+<div class="row"><label>Seconds per photo<input type="number" id="seconds" min="2" max="15" step=".1" value="3.5"></label><label>Song start (seconds)<input type="number" id="offset" min="0" value="0" step=".1"></label></div>
+<div class="row"><label>Code label<input id="title" value="memory.js" maxlength="32"></label><label>Photo framing<select id="fit"><option value="contain" selected>Show full photo</option><option value="cover">Crop to square</option></select></label></div>
+<label style="margin-top:14px"><input type="checkbox" id="wings" checked> Blue butterfly</label>
+</fieldset>
+<div class="row"><button id="play">▶ Preview</button><button id="export" class="primary">Export video ↓</button></div>
+<p id="status" role="status">If the preview stays blank, download this file and open it in Chrome or Edge.</p>
+<a id="save" hidden>Save video</a>
+</section><aside><div><small>PREVIEW / 9:16</small><small id="time"></small></div><canvas width="1080" height="1920"></canvas><input type="range" id="seek" min="0" step=".01" value="0" aria-label="Preview timeline"></aside></main>
+<script src="engine.js"></script><script src="demo.js"></script><script src="editor.js"></script>
+</html>
